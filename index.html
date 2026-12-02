@@ -24,9 +24,21 @@
       <div id="feature2-content"></div>
     </section>
 
-    <section id="feature3">
-      <h2>Feature 3</h2>
-      <div id="feature3-content"></div>
+    <section id="feature3" class="card">
+      <h2>Final exam target</h2>
+      <div id="feature3-content">
+        <label>Current average (0–20)
+          <input id="current-average" type="number">
+        </label>
+        <label>Final exam weight (%)
+          <input id="final-weight" type="number" value="40">
+        </label>
+        <label>Target course grade (0–20)
+          <input id="target-grade" type="number" value="10">
+        </label>
+        <button id="final-button">Calculate required grade</button>
+        <p id="final-result" class="result">Your required grade appears here.</p>
+      </div>
     </section>
 
     <section id="feature4">
