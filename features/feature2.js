@@ -1,4 +1,4 @@
-// Feature 2
+// Feature - 2
 // Owner-Tigran
 // What this feature does: Calculates a weighted average from grades and their coefficients.
 //
