@@ -1,5 +1,5 @@
 // Feature 2
-// Owner: Tigran
+// Owner-Tigran
 // What this feature does: Calculates a weighted average from grades and their coefficients.
 //
 // Stage 1: basic calculation with two rows. No checks, no "Add grade" button yet.
