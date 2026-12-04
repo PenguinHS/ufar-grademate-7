@@ -19,9 +19,30 @@
       <div id="feature1-content"></div>
     </section>
 
-    <section id="feature2">
-      <h2>Feature 2</h2>
-      <div id="feature2-content"></div>
+    <section id="feature2" class="card">
+      <h2>Weighted average</h2>
+      <div id="feature2-content">
+        <div id="weighted-rows">
+          <div class="grade-row">
+            <label>Grade
+              <input class="weighted-grade" type="number">
+            </label>
+            <label>Coefficient
+              <input class="weighted-coefficient" type="number" value="1">
+            </label>
+          </div>
+          <div class="grade-row">
+            <label>Grade
+              <input class="weighted-grade" type="number">
+            </label>
+            <label>Coefficient
+              <input class="weighted-coefficient" type="number" value="1">
+            </label>
+          </div>
+        </div>
+        <button id="weighted-button">Calculate</button>
+        <p id="weighted-result" class="result">Your weighted average appears here.</p>
+      </div>
     </section>
 
     <section id="feature3" class="card">
@@ -39,6 +60,10 @@
         <button id="final-button">Calculate required grade</button>
         <p id="final-result" class="result">Your required grade appears here.</p>
       </div>
+
+    <section id="feature3">
+      <h2>Feature 3</h2>
+      <div id="feature3-content"></div>
     </section>
 
     <section id="feature4">
