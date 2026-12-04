@@ -14,9 +14,14 @@
 
   <main>
     <!-- Each feature has its own section. Only change YOUR section here. -->
-    <section id="feature1">
-      <h2>Feature 1</h2>
-      <div id="feature1-content"></div>
+        <section id="feature1" class="card">
+      <h2>Average</h2>
+      <div id="feature1-content">
+        <p>Type your grades with commas between them.</p>
+        <input id="average-grades" placeholder="14, 16, 12.5">
+        <button id="average-button">Calculate average</button>
+        <p id="average-result" class="result">Your average appears here.</p>
+      </div>
     </section>
 
     <section id="feature2" class="card">
@@ -45,25 +50,22 @@
       </div>
     </section>
 
-    <section id="feature3" class="card">
+      <section id="feature3" class="card">
       <h2>Final exam target</h2>
       <div id="feature3-content">
+        <p class="hint">Find out what you need on the final exam to reach your goal.</p>
         <label>Current average (0–20)
-          <input id="current-average" type="number">
+          <input id="current-average" type="number" min="0" max="20" step=".1" placeholder="12">
         </label>
         <label>Final exam weight (%)
-          <input id="final-weight" type="number" value="40">
+          <input id="final-weight" type="number" min="1" max="100" value="40">
         </label>
         <label>Target course grade (0–20)
-          <input id="target-grade" type="number" value="10">
+          <input id="target-grade" type="number" min="0" max="20" step=".1" value="10">
         </label>
         <button id="final-button">Calculate required grade</button>
-        <p id="final-result" class="result">Your required grade appears here.</p>
+        <p id="final-result" class="result" aria-live="polite">Your required grade appears here.</p>
       </div>
-
-    <section id="feature3">
-      <h2>Feature 3</h2>
-      <div id="feature3-content"></div>
     </section>
 
         <section id="feature4" class="card">
@@ -78,6 +80,10 @@
         <button id="pass-button">Check result</button>
         <p id="pass-result" class="result">Your result appears here.</p>
       </div>
+
+    <section id="feature4">
+      <h2>Feature 4</h2>
+      <div id="feature4-content"></div>
     </section>
   </main>
 

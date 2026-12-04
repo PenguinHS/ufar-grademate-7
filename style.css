@@ -1,28 +1,52 @@
-/* Shared styles. Agree as a team before changing this file. */
-body {
-  font-family: Arial, sans-serif;
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 24px;
-  background: #f7f6f2;
-  color: #16181d;
-  line-height: 1.5;
-}
+/* Each person writes only inside their own section, to avoid merge conflicts. */
 
-section {
-  background: #fcfbf8;
-  border: 1px solid #dedbd2;
-  border-radius: 12px;
-  padding: 16px 24px;
-  margin-bottom: 24px;
-}
 
-button {
-  background: #2f5bea;
-  color: white;
-  border: none;
+
+/* ================= Page and header (Alexander) ================= */
+/* Alexander replaces this line with his CSS */
+
+
+
+/* ================= Cards, inputs and buttons (Tigran) ================= */
+/* Tigran replaces this line with his CSS */
+
+
+
+/* ================= Results, footer and phone layout (Hrant) ================= */
+/* ---------- Result box (JavaScript adds "success" or "error" to the class) ---------- */
+.result {
+  min-height: 44px;
+  margin: 14px 0 0;
+  padding: 12px;
+  border-left: 4px solid var(--moss);
   border-radius: 8px;
-  padding: 8px 16px;
-  font-size: 16px;
-  cursor: pointer;
+  background: #e8f1e6;
+  color: var(--forest);
+  font-size: 14px;
+}
+
+.result.success {
+  border-left-color: #1f8a4c;
+  background: #d9f0df;
+  color: #12502b;
+}
+
+.result.error {
+  border-left-color: #b4382c;
+  background: #fbeceb;
+  color: #8f2a20;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- Phone: one column ---------- */
+@media (max-width: 700px) {
+  main {
+    grid-template-columns: 1fr;
+  }
 }
