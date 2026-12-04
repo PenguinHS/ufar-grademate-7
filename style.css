@@ -1,52 +1,356 @@
-/* Each person writes only inside their own section, to avoid merge conflicts. */
+/* ==========================================================================
+   UFAR GradeMate: forest green and warm ivory
+   All colours and fonts are defined here, at the top. Change them here only.
+   ========================================================================== */
+:root {
+  /* Greens */
+  --forest: #1e3a2d;        /* hero background, headings */
+  --forest-soft: #27493a;   /* lighter end of the hero background */
+  --green: #2f5d46;         /* buttons */
+  --green-dark: #264c39;    /* buttons when the mouse is over them */
+  --sage: #e6ece3;          /* soft green: secondary button, success background */
+  --sage-line: #cfdacb;     /* border of the secondary button */
 
+  /* Ivory and ink */
+  --ivory: #f6f2e8;         /* page background */
+  --card: #fffdf8;          /* cards */
+  --line: #e6e0d0;          /* very light borders */
+  --ink: #1f2a24;           /* main text */
+  --muted: #5f6a60;         /* helper text */
+  --placeholder: #6f776f;   /* hint text inside empty boxes */
+  --on-dark: #d4e0d6;       /* light text on the green hero */
 
+  /* Result states */
+  --ok-bg: #e3eee5;
+  --ok-ink: #1e3a2d;
+  --ok-bar: #2f5d46;
+  --warn-bg: #f6e7df;
+  --warn-ink: #8f3b24;
+  --warn-bar: #b5573a;
 
-/* ================= Page and header (Alexander) ================= */
-/* Alexander replaces this line with his CSS */
+  /* Fonts: system fonts only, so the page also works offline */
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
 
+/* Padding and border are counted inside the width of every element */
+* {
+  box-sizing: border-box;
+}
 
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font: 16px/1.55 var(--sans);
+}
 
-/* ================= Cards, inputs and buttons (Tigran) ================= */
-/* Tigran replaces this line with his CSS */
+/* Smooth scrolling when clicking the tool buttons (not for people who turned animations off) */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
 
+/* ==========================================================================
+   Hero (top part)
+   ========================================================================== */
+header {
+  padding: 72px 24px 76px;
+  text-align: center;
+  color: white;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.08), transparent 65%),
+    linear-gradient(180deg, var(--forest) 0%, var(--forest-soft) 100%);
+  /* a soft rounded bottom edge instead of a hard line */
+  border-radius: 0 0 36px 36px;
+}
 
+.brand {
+  margin: 0 0 36px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
 
-/* ================= Results, footer and phone layout (Hrant) ================= */
+/* The small "/20" box, because grades are out of 20 */
+.mark {
+  display: inline-block;
+  margin-right: 12px;
+  padding: 2px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-family: var(--serif);
+  font-size: clamp(36px, 6vw, 58px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.intro {
+  max-width: 500px;
+  margin: 0 auto 36px;
+  font-size: 17px;
+  color: var(--on-dark);
+}
+
+/* The four tool buttons */
+nav {
+  display: flex;
+  flex-wrap: wrap;           /* on a phone the buttons go to the next line */
+  justify-content: center;
+  gap: 12px;
+}
+
+nav a {
+  padding: 10px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+nav a:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* The selected tool is shown with an ivory button.
+   With no choice yet, the first tool is selected.
+   (:target is the card that the address ends with, for example #feature2) */
+body:not(:has(.card:target)) nav a:first-child,
+body:has(#feature1:target) nav a[href="#feature1"],
+body:has(#feature2:target) nav a[href="#feature2"],
+body:has(#feature3:target) nav a[href="#feature3"],
+body:has(#feature4:target) nav a[href="#feature4"] {
+  border-color: var(--ivory);
+  background: var(--ivory);
+  color: var(--forest);
+}
+
+/* ==========================================================================
+   Content area
+   ========================================================================== */
+/* Two columns on a computer */
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 44px 24px 24px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+/* The helper note sits above the cards, across both columns */
+.main-note {
+  grid-column: 1 / -1;
+  margin: 0 0 4px;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 16px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* ---------- Cards ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(31, 42, 36, 0.04), 0 10px 28px rgba(31, 42, 36, 0.05);
+  scroll-margin-top: 24px;
+}
+
+/* The tool that was chosen with the buttons gets a soft green ring */
+.card:target {
+  border-color: #9bb8a4;
+  box-shadow: 0 0 0 3px rgba(47, 93, 70, 0.14), 0 10px 28px rgba(31, 42, 36, 0.06);
+}
+
+/* The inside of every card is one column, so all cards in a row have the same height
+   and the result box always sits at the bottom */
+.card > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+h2 {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 400;
+  color: var(--forest);
+}
+
+.hint {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+/* ---------- Form parts ---------- */
+label {
+  display: block;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border: 1px solid #d9d3c0;
+  border-radius: 10px;
+  background: #fffefb;
+  color: var(--ink);
+  font: inherit;
+  /* numbers keep the same width, so they never jump while typing */
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+input::placeholder {
+  color: var(--placeholder);
+  opacity: 1;
+}
+
+input:focus {
+  border-color: var(--green);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(47, 93, 70, 0.18);
+}
+
+/* Weighted average: rows of grade + coefficient */
+#weighted-rows {
+  display: grid;
+  gap: 12px;
+}
+
+.grade-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* ---------- Buttons ---------- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+button {
+  padding: 12px 20px;
+  border: 1px solid var(--green);
+  border-radius: 10px;
+  background: var(--green);
+  color: white;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+button:hover {
+  background: var(--green-dark);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button.secondary {
+  border-color: var(--sage-line);
+  background: var(--sage);
+  color: var(--green);
+}
+
+button.secondary:hover {
+  background: #d9e3d5;
+}
+
+/* Visible outline when using the keyboard (Tab key) */
+button:focus-visible,
+nav a:focus-visible {
+  outline: 3px solid #8fb39d;
+  outline-offset: 2px;
+}
+
 /* ---------- Result box (JavaScript adds "success" or "error" to the class) ---------- */
 .result {
-  min-height: 44px;
-  margin: 14px 0 0;
-  padding: 12px;
-  border-left: 4px solid var(--moss);
-  border-radius: 8px;
-  background: #e8f1e6;
-  color: var(--forest);
-  font-size: 14px;
+  margin: auto 0 0;          /* "auto" pushes the box to the bottom of the card */
+  min-height: 68px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: #f1f3ec;
+  box-shadow: inset 3px 0 0 #c9d3c5;
+  color: var(--muted);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .result.success {
-  border-left-color: #1f8a4c;
-  background: #d9f0df;
-  color: #12502b;
+  background: var(--ok-bg);
+  box-shadow: inset 3px 0 0 var(--ok-bar);
+  color: var(--ok-ink);
+  font-size: 18px;
+  font-weight: 600;
 }
 
 .result.error {
-  border-left-color: #b4382c;
-  background: #fbeceb;
-  color: #8f2a20;
+  background: var(--warn-bg);
+  box-shadow: inset 3px 0 0 var(--warn-bar);
+  color: var(--warn-ink);
+  font-size: 15px;
+  font-weight: 600;
 }
 
+/* ==========================================================================
+   Footer
+   ========================================================================== */
 footer {
-  padding: 25px;
+  padding: 32px 24px 44px;
   text-align: center;
   font-size: 13px;
   color: var(--muted);
 }
 
-/* ---------- Phone: one column ---------- */
-@media (max-width: 700px) {
+footer p {
+  margin: 4px 0;
+}
+
+/* ==========================================================================
+   Phone: one column
+   ========================================================================== */
+@media (max-width: 760px) {
+  header {
+    padding: 52px 20px 56px;
+    border-radius: 0 0 28px 28px;
+  }
+
   main {
     grid-template-columns: 1fr;
+    padding: 32px 16px 16px;
+    gap: 20px;
+  }
+
+  .card {
+    padding: 24px;
   }
 }
