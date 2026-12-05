@@ -3,54 +3,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Our App</title>
+  <title>UFAR GradeMate</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>Our App</h1>
-    <p>One sentence about what this app does for UFAR students.</p>
+    <p class="brand"><span class="mark">/20</span>UFAR GradeMate</p>
+    <h1>Know where you stand.</h1>
+    <p class="intro">Four quick tools for grades on the 20-point scale. Pick one below and type in your numbers.</p>
+
+    <!-- Links that jump to each tool on the page -->
+    <nav aria-label="Tools">
+      <a href="#feature1">Average</a>
+      <a href="#feature2">Weighted average</a>
+      <a href="#feature3">Final exam target</a>
+      <a href="#feature4">Pass or fail</a>
+    </nav>
   </header>
 
   <main>
-    <!-- Each feature has its own section. Only change YOUR section here. -->
-        <section id="feature1" class="card">
+    <p class="main-note">Before you start, check your course's grading and weighting rules.</p>
+
+    <!-- Each feature has its own section and its own JavaScript file. -->
+    <section id="feature1" class="card">
       <h2>Average</h2>
       <div id="feature1-content">
-        <p>Type your grades with commas between them.</p>
+        <p class="hint">Type your grades with commas between them.</p>
         <input id="average-grades" placeholder="14, 16, 12.5">
-        <button id="average-button">Calculate average</button>
-        <p id="average-result" class="result">Your average appears here.</p>
+        <div class="actions">
+          <button id="average-button">Calculate average</button>
+        </div>
+        <p id="average-result" class="result" aria-live="polite">Your average appears here.</p>
       </div>
     </section>
 
     <section id="feature2" class="card">
       <h2>Weighted average</h2>
       <div id="feature2-content">
+        <p class="hint">Some grades count more than others. Enter each grade and its coefficient.</p>
         <div id="weighted-rows">
           <div class="grade-row">
             <label>Grade
-              <input class="weighted-grade" type="number">
+              <input class="weighted-grade" type="number" min="0" max="20" step=".1">
             </label>
             <label>Coefficient
-              <input class="weighted-coefficient" type="number" value="1">
+              <input class="weighted-coefficient" type="number" min=".01" step=".1" value="1">
             </label>
           </div>
           <div class="grade-row">
             <label>Grade
-              <input class="weighted-grade" type="number">
+              <input class="weighted-grade" type="number" min="0" max="20" step=".1">
             </label>
             <label>Coefficient
-              <input class="weighted-coefficient" type="number" value="1">
+              <input class="weighted-coefficient" type="number" min=".01" step=".1" value="1">
             </label>
           </div>
         </div>
-        <button id="weighted-button">Calculate</button>
-        <p id="weighted-result" class="result">Your weighted average appears here.</p>
+        <div class="actions">
+          <button class="secondary" id="add-weighted-row">+ Add grade</button>
+          <button id="weighted-button">Calculate</button>
+        </div>
+        <p id="weighted-result" class="result" aria-live="polite">Your weighted average appears here.</p>
       </div>
     </section>
 
-      <section id="feature3" class="card">
+    <section id="feature3" class="card">
       <h2>Final exam target</h2>
       <div id="feature3-content">
         <p class="hint">Find out what you need on the final exam to reach your goal.</p>
@@ -63,32 +80,34 @@
         <label>Target course grade (0–20)
           <input id="target-grade" type="number" min="0" max="20" step=".1" value="10">
         </label>
-        <button id="final-button">Calculate required grade</button>
+        <div class="actions">
+          <button id="final-button">Calculate required grade</button>
+        </div>
         <p id="final-result" class="result" aria-live="polite">Your required grade appears here.</p>
       </div>
     </section>
 
-        <section id="feature4" class="card">
+    <section id="feature4" class="card">
       <h2>Pass or fail</h2>
       <div id="feature4-content">
+        <p class="hint">Check if your course grade is enough to pass.</p>
         <label>Course grade (0–20)
-          <input id="course-grade" type="number">
+          <input id="course-grade" type="number" min="0" max="20" step=".1" placeholder="13.5">
         </label>
         <label>Passing grade
-          <input id="passing-grade" type="number" value="10">
+          <input id="passing-grade" type="number" min="0" max="20" step=".1" value="10">
         </label>
-        <button id="pass-button">Check result</button>
-        <p id="pass-result" class="result">Your result appears here.</p>
+        <div class="actions">
+          <button id="pass-button">Check result</button>
+        </div>
+        <p id="pass-result" class="result" aria-live="polite">Your result appears here.</p>
       </div>
-
-    <section id="feature4">
-      <h2>Feature 4</h2>
-      <div id="feature4-content"></div>
     </section>
   </main>
 
   <footer>
     <p>Made by our team for the course Become a Student, UFAR.</p>
+    <p>Student project, not an official UFAR application. Confirm grading rules with your instructor.</p>
   </footer>
 
   <!-- Each feature has its own JavaScript file. -->
