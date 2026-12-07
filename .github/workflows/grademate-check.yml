@@ -1,0 +1,30 @@
+name: GradeMate check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: JavaScript files have valid syntax
+        run: |
+          for f in features/*.js; do
+            node --check "$f"
+          done
+          echo "All feature files have valid syntax"
+
+      - name: No secrets in code
+        run: |
+          if grep -rniE "api[_-]?key|password|token|secret" --include="*.js" --include="*.html" .; then
+            echo "Possible secret found, see the lines above"
+            exit 1
+          fi
+          echo "No secrets found"
+
+      - name: TESTING.md has no unfilled results
+        run: |
+          if grep -q "Fill after testing" TESTING.md; then
+            echo "TESTING.md still contains 'Fill after testing'"
+            exit 1
+          fi
+          echo "TESTING.md is filled in"
